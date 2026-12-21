@@ -162,7 +162,31 @@
       window.location.href = 'https://wa.me/2340000000000?text=' +
         encodeURIComponent('Hello AROCONNECT, I want to order a professional AI video.');
     }
-  </script>
+  window.signUp = async function() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  const { error } = await supabase.auth.signUp({
+    email,
+    password
+  });
+
+  document.getElementById('auth-message').textContent =
+    error ? error.message : 'Check your email to confirm your account!';
+};
+
+window.signIn = async function() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  document.getElementById('auth-message').textContent =
+    error ? error.message : 'Login successful!';
+};</script>
   <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
