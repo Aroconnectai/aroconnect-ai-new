@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101025">
+  <title>AROCONNECT AI - Create Amazing Videos</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101025;
+      color: white;
+    }
+    header {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #292943;
+    }
+    .logo { font-size: 22px; font-weight: bold; color: #a78bfa; }
+    .hero { text-align: center; padding: 65px 20px 35px; }
+    .hero h1 { font-size: 38px; margin-bottom: 12px; }
+    .hero h1 span { color: #a78bfa; }
+    .hero p { color: #c5c5d8; line-height: 1.6; }
+    .panel {
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 25px;
+      background: #1c1c37;
+      border: 1px solid #343456;
+      border-radius: 18px;
+    }
+    label { display: block; margin: 17px 0 8px; }
+    textarea, select, input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #454568;
+      background: #101025;
+      color: white;
+      font-size: 15px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 15px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .generate {
+      width: 100%;
+      margin-top: 20px;
+      background: linear-gradient(90deg,#7c3aed,#2563eb);
+      color: white;
+      font-size: 16px;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+      gap: 12px;
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+    .service {
+      background: #1c1c37;
+      padding: 22px 12px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1px solid #343456;
+    }
+    .service b { display: block; margin-bottom: 8px; }
+    .service small { color: #b8b8cc; }
+    .order {
+      display: block;
+      margin: 25px auto;
+      background: #a78bfa;
+      color: #101025;
+    }
+    #message {
+      display: none;
+      padding: 13px;
+      margin-top: 15px;
+      border-radius: 9px;
+      background: #29294b;
+      color: #ddd6fe;
+      line-height: 1.5;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #aaa;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AROCONNECT AI</div>
+    <span>AI VIDEO STUDIO</span>
+  </header>
+
+  <section class="hero">
+    <h1>Turn Your Ideas Into <span>Videos</span></h1>
+    <p>Create amazing video content with the power of artificial intelligence.<br>
+    Your creativity, our technology.</p>
+  </section>
+
+  <section class="panel">
+    <h2>🎬 Create Your AI Video</h2>
+    <label for="mode">Choose video type</label>
+    <select id="mode">
+      <option>Text to Video</option>
+      <option>Image to Video</option>
+      <option>Talking Photo</option>
+      <option>Music Video</option>
+    </select>
+
+    <label for="prompt">Describe your video idea</label>
+    <textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
+
+    <label for="photo">Upload a photo (optional)</label>
+    <input type="file" id="photo" accept="image/*">
+
+    <button class="generate" onclick="generateVideo()">Generate My Video ✨</button>
+    <div id="message"></div>
+  </section>
+
+  <h2 style="text-align:center">Our Video Services</h2>
+  <section class="service-grid">
+    <div class="service"><b>🎥 Text to Video</b><small>Turn words into videos</small></div>
+    <div class="service"><b>🖼️ Image to Video</b><small>Animate your pictures</small></div>
+    <div class="service"><b>🗣️ Talking Photos</b><small>Bring photos to life</small></div>
+    <div class="service"><b>🎵 AI Music Videos</b><small>Create music visuals</small></div>
+  </section>
+
+  <button class="order" onclick="orderService()">Order a Professional Video</button>
+
+  <footer>
+    © 2026 AROCONNECT AI. All rights reserved.<br>
+    Created by AROCONNECT.
+  </footer>
+
+  <script>
+    function generateVideo() {
+      const prompt = document.getElementById('prompt').value.trim();
+      const message = document.getElementById('message');
+      if (!prompt) {
+        message.textContent = 'Please describe the video you want to create first.';
+      } else {
+        message.textContent = 'Your video request is ready. The AI video engine will be connected in the next development stage.';
+      }
+      message.style.display = 'block';
+    }
+
+    function orderService() {
+      window.location.href = 'https://wa.me/2340000000000?text=' +
+        encodeURIComponent('Hello AROCONNECT, I want to order a professional AI video.');
+    }
+  </script>
+</body>
+</html>
