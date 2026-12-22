@@ -147,7 +147,40 @@
   </footer>
 
   <script>
-    function generateVideo() {
+  async function generateVideo() {
+  const prompt = document.getElementById('prompt').value.trim();
+  const message = document.getElementById('message');
+
+  if (!prompt) {
+    message.textContent = 'Please enter a video description.';
+    return;
+  }
+
+  message.textContent = 'Submitting your video request...';
+
+  try {
+    const response = await fetch(
+      AROCONNECT_VIDEO_API + '/generate',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Video request failed.');
+    }
+
+    message.textContent =
+      'Your video request has been submitted! Project ID: ' +
+      (result.id || result.project_id || 'Check response');
+  } catch (error) {
+    message.textContent = 'Error: ' + error.message;
+  }
+}   {
       const prompt = document.getElementById('prompt').value.trim();
       const message = document.getElementById('message');
       if (!prompt) {
